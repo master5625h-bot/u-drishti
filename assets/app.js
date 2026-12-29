@@ -311,7 +311,7 @@
     });
     html += '<div style="margin-top:16px"><button class="btn btn-primary btn-block" data-act="submit-quiz" data-cid="' + c.id + '" data-chid="' + ch.id + '">Jawab check karo</button></div>';
     html += '</div><div id="quiz-result"></div>';
-    html += '<div style="margin-top:18px"><a class="btn btn-line btn-block" href="#/course/' + c.id + '">‹ Course par wapas</a></div>' + footer();
+    html += '<div style="margin-top:18px" id="quiz-back"><a class="btn btn-line btn-block" href="#/course/' + c.id + '">‹ Course par wapas</a></div>' + footer();
     return html;
   }
 
@@ -371,6 +371,8 @@
 
     var submit = body.querySelector('[data-act="submit-quiz"]');
     if (submit) submit.remove();
+    var back = document.getElementById('quiz-back');
+    if (back) back.remove();
 
     var res = document.getElementById('quiz-result');
     res.innerHTML = '<div class="result-hero"><div class="score">' + score + '<span>/' + qs.length + '</span></div><p>' + esc(msg) + '</p></div>' +

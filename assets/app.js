@@ -1,4 +1,4 @@
-/* U Drishti — app logic. Vanilla JS, no build step. */
+/* U Drishti app logic. Vanilla JS, no build step. */
 (function () {
   'use strict';
 
@@ -8,7 +8,8 @@
   var LS_PROG = 'ud.progress.v1';
   var filter = 'all';
 
-  /* ---------- small helpers ---------- */
+  var ICON_ATOM = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="4.1"/><ellipse cx="12" cy="12" rx="9" ry="4.1" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4.1" transform="rotate(120 12 12)"/></svg>';
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -56,12 +57,15 @@
     });
     return { total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 };
   }
-  var ICON_ATOM = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.2" ry="4.2"/><ellipse cx="12" cy="12" rx="9.2" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.2" ry="4.2" transform="rotate(120 12 12)"/></svg>';
+  function bar(pct) {
+    return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+  }
+  function subjectTag(c) {
+    var cls = c.subject === 'Science' ? 'tag tag-science' : 'tag tag-maths';
+    return '<span class="' + cls + '">' + esc(c.subject) + '</span>';
+  }
   function courseIcon(c) {
     return c.subject === 'Science' ? ICON_ATOM : esc(c.icon);
-  }
-  function pctBar(pct, ok) {
-    return '<div class="bar' + (ok ? ' ok' : '') + '"><i style="width:' + pct + '%"></i></div>';
   }
 
   /* ---------- routing ---------- */
@@ -72,93 +76,100 @@
   }
 
   /* ---------- shell ---------- */
-  function appbar() {
+  function header() {
     var u = getUser();
-    var right = u
-      ? '<a class="appbar-btn" href="#/progress">' + esc((u.name || 'You').slice(0, 1).toUpperCase()) + '</a>'
-      : '<a class="appbar-btn" href="#/login">Demo login</a>';
-    return '<header class="appbar"><div class="wrap">' +
-      '<a class="brand" href="#/">' +
-      '<span class="brand-mark">U</span>' +
-      '<span><span class="brand-name">U Drishti</span><span class="brand-sub">Learn clearly</span></span>' +
-      '</a><span class="appbar-spacer"></span>' + right +
-      '</div></header>';
+    var account = u
+      ? '<a class="nav-link nav-account" href="#/login">' + esc(u.name) + '</a>'
+      : '<a class="nav-link nav-account" href="#/login">Sign in</a>';
+    return '<header class="site-header"><div class="container header-inner">' +
+      '<a class="logo" href="#/"><span class="logo-mark">U</span><span class="logo-text">U Drishti</span></a>' +
+      '<nav class="top-nav">' +
+      '<a class="nav-link" href="#/courses">Courses</a>' +
+      '<a class="nav-link" href="#/progress">Progress</a>' +
+      account +
+      '</nav></div></header>';
   }
 
-  function bottomnav() {
+  function tabbar() {
     var r = route();
     var items = [
-      { id: 'home', label: 'Home', icon: '⌂', href: '#/' },
-      { id: 'courses', label: 'Courses', icon: '▤', href: '#/courses' },
-      { id: 'progress', label: 'Progress', icon: '◷', href: '#/progress' },
-      { id: 'login', label: 'Profile', icon: '☺', href: '#/login' }
+      { id: 'home', label: 'Home', href: '#/', icon: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>' },
+      { id: 'courses', label: 'Courses', href: '#/courses', icon: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5h7v13H4z"/><path d="M13 5.5h7v13h-7z"/></svg>' },
+      { id: 'progress', label: 'Progress', href: '#/progress', icon: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/></svg>' },
+      { id: 'login', label: 'Account', href: '#/login', icon: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg>' }
     ];
-    return '<nav class="bottomnav"><div class="inner">' + items.map(function (it) {
-      var on = (r.name === it.id) || (it.id === 'courses' && (r.name === 'course' || r.name === 'lesson' || r.name === 'quiz'));
-      return '<a class="nav-item' + (on ? ' on' : '') + '" href="' + it.href + '"><span class="ni">' + it.icon + '</span>' + it.label + '</a>';
+    return '<nav class="tabbar"><div class="tabbar-inner">' + items.map(function (it) {
+      var on = r.name === it.id || (it.id === 'courses' && (r.name === 'course' || r.name === 'lesson' || r.name === 'quiz'));
+      return '<a class="tab' + (on ? ' on' : '') + '" href="' + it.href + '">' + it.icon + '<span>' + it.label + '</span></a>';
     }).join('') + '</div></nav>';
   }
 
   function footer() {
-    return '<div class="footer"><b>U Drishti</b> · Preview build<br>Sab kuch free hai. Progress aapke phone me hi save hoti hai.</div>';
+    return '<footer class="site-footer"><div class="container">' +
+      '<p class="footer-brand">U Drishti</p>' +
+      '<p>All courses are free. This is a preview build: sign-in is a local demo, and progress is saved on this device only.</p>' +
+      '</div></footer>';
   }
 
-  /* ---------- views ---------- */
+  /* ---------- home ---------- */
   function viewHome() {
     var prog = getProg();
-    var u = getUser();
     var st = overallStats(prog);
-    var html = '';
+    var startHref = prog.last ? '#/lesson/' + prog.last : '#/courses';
 
-    html += '<section class="hero">' +
-      '<p class="hero-kicker">' + esc(UD.brand.tagline) + '</p>' +
-      '<h1>' + esc(UD.brand.taglineHi) + '</h1>' +
-      '<p>' + esc(UD.brand.promise) + '</p>' +
+    var html = '<section class="hero"><div class="hero-inner">' +
+      '<div class="hero-copy">' +
+      '<p class="eyebrow">Class 9 and Class 10 · Maths and Science</p>' +
+      '<h1>Clear lessons. Real understanding.</h1>' +
+      '<p class="hero-sub">' + esc(UD.brand.promise) + '</p>' +
       '<div class="hero-actions">' +
-      '<a class="btn btn-light" href="#/courses">Courses dekho</a>' +
-      '<a class="btn btn-line" href="' + (prog.last ? '#/lesson/' + prog.last : '#/courses') + '">' + (prog.last ? 'Wahin se shuru karo' : 'Shuru karo') + '</a>' +
+      '<a class="btn btn-primary" href="#/courses">Browse courses</a>' +
+      '<a class="btn btn-secondary" href="' + startHref + '">' + (prog.last ? 'Continue learning' : 'Start learning') + '</a>' +
+      '</div></div>' +
+      '<div class="hero-aside"><p class="aside-title">Every course includes</p><ul class="aside-list">' +
+      '<li>Notes for every lesson</li><li>Worked examples and formulas</li>' +
+      '<li>A test after each chapter</li><li>Progress saved on your device</li>' +
+      '</ul></div>' +
       '</div></section>';
 
-    if (!u) {
-      html += '<div class="banner"><span>ⓘ</span><span><b>Demo mode</b>Abhi login demo hai, sirf naam. Aapki progress isi phone me save hoti hai, kahin aur nahi jati.</span></div>';
-    }
-
     if (st.done > 0) {
-      html += '<section class="section"><div class="card card-pad">' +
-        '<div class="section-head" style="margin-bottom:6px"><h2>Aapki progress</h2><a href="#/progress">Detail</a></div>' +
-        pctBar(st.pct) +
-        '<div class="meta-row"><span>' + st.done + ' / ' + st.total + ' lessons complete</span><span>' + st.pct + '%</span></div>' +
+      html += '<section class="section"><div class="panel progress-panel">' +
+        '<div class="panel-head"><h2>Your progress</h2><a class="link" href="#/progress">View details</a></div>' +
+        bar(st.pct) +
+        '<p class="panel-meta">' + st.done + ' of ' + st.total + ' lessons completed</p>' +
         '</div></section>';
     }
 
-    html += '<section class="section"><div class="section-head"><h2>Class chuno</h2><a href="#/courses">Sab courses</a></div>' +
-      '<div class="stack">' + UD.tracks.map(function (t) {
+    html += '<section class="section"><h2 class="section-title">Choose a class</h2>' +
+      '<div class="grid">' + UD.tracks.map(function (t) {
         var n = UD.courses.filter(function (c) { return c.klass === t.id; }).length;
-        var ic = t.id === 'class9' ? '9' : '10';
-        return '<a class="tile" href="#/courses/' + t.id + '">' +
-          '<div class="tile-top"><span class="tile-ic">' + ic + '</span>' +
-          '<div><h3>' + esc(t.label) + '</h3><p>' + n + ' courses · Maths aur Science</p></div></div></a>';
+        return '<a class="class-card" href="#/courses/' + t.id + '">' +
+          '<span class="class-number">' + (t.id === 'class9' ? '9' : '10') + '</span>' +
+          '<span class="class-body"><span class="class-name">' + esc(t.label) + '</span>' +
+          '<span class="class-meta">' + n + ' courses · Maths and Science</span></span>' +
+          '<span class="chev">›</span></a>';
       }).join('') + '</div></section>';
 
-    html += '<section class="section"><div class="section-head"><h2>Kaise chalta hai</h2></div>' +
-      '<div class="card card-pad small">' +
-      '<p style="margin:0 0 10px"><b>1.</b> Course kholo aur chapter chuno.</p>' +
-      '<p style="margin:0 0 10px"><b>2.</b> Lesson padho, notes dekho, complete ka button dabao.</p>' +
-      '<p style="margin:0"><b>3.</b> Chapter test do. Score aur jawab ki wajah turant dikh jati hai.</p>' +
-      '</div></section>';
+    html += '<section class="section"><h2 class="section-title">How it works</h2>' +
+      '<ol class="steps">' +
+      '<li><span class="step-num">1</span><div><b>Open a course and pick a chapter.</b><p>Every course is split into short chapters, and every chapter into lessons of six to nine minutes.</p></div></li>' +
+      '<li><span class="step-num">2</span><div><b>Read the lesson and mark it complete.</b><p>Each lesson has key points, a formula box, a worked example and one idea worth remembering.</p></div></li>' +
+      '<li><span class="step-num">3</span><div><b>Take the chapter test.</b><p>Four questions per chapter, marked instantly, with the correct answer and the reason explained.</p></div></li>' +
+      '</ol></section>';
 
-    html += footer();
+    html += '<section class="section"><div class="note-strip"><b>Free to use.</b> All four courses are open. No payment, no subscription.</div></section>';
     return html;
   }
 
+  /* ---------- courses ---------- */
   function courseCard(c, prog) {
     var s = courseStats(c, prog);
-    var ic = c.subject === 'Science' ? 'tile-ic science' : 'tile-ic';
-    return '<a class="tile" href="#/course/' + c.id + '">' +
-      '<div class="tile-top"><span class="' + ic + '">' + courseIcon(c) + '</span>' +
-      '<div style="flex:1;min-width:0"><h3>' + esc(c.title) + '</h3><p>' + esc(c.subtitle) + '</p></div></div>' +
-      '<div style="margin-top:12px">' + pctBar(s.pct, s.pct === 100) + '</div>' +
-      '<div class="meta-row"><span>' + c.chapters.length + ' chapters · ' + s.total + ' lessons</span><span>' + s.pct + '%</span></div>' +
+    return '<a class="course-card" href="#/course/' + c.id + '">' +
+      '<div class="cc-top">' + subjectTag(c) + '<span class="cc-class">' + esc(c.klassLabel) + '</span></div>' +
+      '<h3>' + esc(c.title) + '</h3>' +
+      '<p class="cc-desc">' + esc(c.subtitle) + '</p>' +
+      '<div class="cc-meta"><span>' + c.chapters.length + ' chapters</span><span>' + s.total + ' lessons</span></div>' +
+      '<div class="cc-progress">' + bar(s.pct) + '<span>' + s.pct + '%</span></div>' +
       '</a>';
   }
 
@@ -171,70 +182,79 @@
         return filter === 'class9' || filter === 'class10' ? c.klass === filter : c.subject === filter;
       });
     }
-    var chips = [['all', 'Sab'], ['class9', '9th'], ['class10', '10th'], ['Maths', 'Maths'], ['Science', 'Science']];
-    var html = '<section class="section" style="margin-top:18px"><div class="section-head"><h2>Courses</h2><span class="small muted">' + list.length + '</span></div>' +
+    var chips = [['all', 'All'], ['class9', 'Class 9'], ['class10', 'Class 10'], ['Maths', 'Maths'], ['Science', 'Science']];
+    var html = '<section class="section section-first">' +
+      '<h1 class="page-title">Courses</h1>' +
+      '<p class="page-sub">Four courses, twelve chapters and twenty-four lessons. All free.</p>' +
       '<div class="chips">' + chips.map(function (c) {
         var on = klassFilter ? c[0] === klassFilter : c[0] === filter;
         return '<button class="chip' + (on ? ' on' : '') + '" data-act="filter" data-f="' + c[0] + '">' + c[1] + '</button>';
-      }).join('') + '</div>';
-    html += '<div class="stack" style="margin-top:12px">' + list.map(function (c) { return courseCard(c, prog); }).join('') + '</div>';
-    if (!list.length) html += '<div class="empty">Is filter me abhi koi course nahi hai.</div>';
-    html += '</section>' + footer();
+      }).join('') + '</div>' +
+      '<div class="grid">' + list.map(function (c) { return courseCard(c, prog); }).join('') + '</div>';
+    if (!list.length) html += '<p class="empty">No courses match this filter.</p>';
+    html += '</section>';
     return html;
   }
 
+  /* ---------- course detail ---------- */
   function viewCourse(cid) {
     var c = courseById(cid);
-    if (!c) return '<div class="empty">Course nahi mila. <a href="#/courses">Courses par jao</a>.</div>';
+    if (!c) return '<section class="section section-first"><p class="empty">Course not found. <a class="link" href="#/courses">Back to courses</a>.</p></section>';
     var prog = getProg();
     var s = courseStats(c, prog);
-    var html = '<section class="course-hero">' +
-      '<div class="klass">' + esc(c.klassLabel) + ' · ' + esc(c.subject) + '</div>' +
+
+    var html = '<section class="course-head">' +
+      '<p class="eyebrow">' + esc(c.klassLabel) + ' · ' + esc(c.subject) + '</p>' +
       '<h1>' + esc(c.title) + '</h1>' +
-      '<p>' + esc(c.blurb) + '</p>' +
-      '<div class="pillrow"><span class="pill">' + esc(c.language) + '</span><span class="pill">' + esc(c.syllabus) + '</span><span class="pill">Free</span></div>' +
+      '<p class="course-desc">' + esc(c.blurb) + '</p>' +
+      '<div class="meta-row">' +
+      '<span class="meta-item">' + esc(c.language) + '</span>' +
+      '<span class="meta-item">' + esc(c.syllabus) + '</span>' +
+      '<span class="meta-item">Free</span>' +
+      '</div>' +
+      '<div class="course-progress">' + bar(s.pct) +
+      '<p class="panel-meta">' + s.done + ' of ' + s.total + ' lessons completed</p></div>' +
       '</section>';
 
-    html += '<div class="card card-pad" style="margin-top:14px">' +
-      pctBar(s.pct, s.pct === 100) +
-      '<div class="meta-row"><span>' + s.done + ' / ' + s.total + ' lessons complete</span><span>' + s.pct + '%</span></div></div>';
-
-    html += '<section class="section"><div class="section-head"><h2>Chapters</h2></div>';
+    html += '<section class="section"><h2 class="section-title">Chapters</h2>';
     c.chapters.forEach(function (ch, i) {
       var done = ch.lessons.filter(function (l) { return prog.lessons[lessonKey(c.id, ch.id, l.id)]; }).length;
       html += '<div class="chapter"><div class="chapter-head">' +
         '<span class="chapter-num">' + (i + 1) + '</span>' +
-        '<div style="flex:1"><h3>' + esc(ch.title) + '</h3><p>' + esc(ch.summary) + '</p></div>' +
-        '<span class="small muted" style="flex:none">' + done + '/' + ch.lessons.length + '</span>' +
+        '<div class="chapter-body"><h3>' + esc(ch.title) + '</h3><p>' + esc(ch.summary) + '</p></div>' +
+        '<span class="chapter-count">' + done + '/' + ch.lessons.length + '</span>' +
         '</div>';
       ch.lessons.forEach(function (l) {
         var k = lessonKey(c.id, ch.id, l.id);
         var isDone = !!prog.lessons[k];
-        html += '<a class="lesson-row' + (isDone ? ' done' : '') + '" href="#/lesson/' + c.id + '/' + ch.id + '/' + l.id + '">' +
-          '<span class="tick">✓</span>' +
-          '<span class="l-body"><span class="l-title">' + esc(l.title) + '</span><span class="l-sub">' + l.minutes + ' min · notes' + (l.video ? ' · video' : '') + '</span></span>' +
+        html += '<a class="lesson-item' + (isDone ? ' done' : '') + '" href="#/lesson/' + c.id + '/' + ch.id + '/' + l.id + '">' +
+          '<span class="tick" aria-hidden="true"></span>' +
+          '<span class="item-body"><span class="item-title">' + esc(l.title) + '</span>' +
+          '<span class="item-sub">' + l.minutes + ' min read' + (l.video ? ' · video' : '') + '</span></span>' +
           '<span class="chev">›</span></a>';
       });
       var qk = quizKey(c.id, ch.id);
       var qs = prog.quizzes[qk];
-      html += '<a class="quiz-row" href="#/quiz/' + c.id + '/' + ch.id + '">' +
-        '<span class="q-ic">✎</span><span style="flex:1"><b style="font-size:14px">' + esc(ch.quiz.title) + '</b>' +
-        '<span class="l-sub" style="display:block">' + ch.quiz.questions.length + ' sawaal' + (qs ? ' · last score ' + qs.score + '/' + qs.total : '') + '</span></span>' +
+      html += '<a class="test-item" href="#/quiz/' + c.id + '/' + ch.id + '">' +
+        '<span class="test-icon" aria-hidden="true">✓</span>' +
+        '<span class="item-body"><span class="item-title">' + esc(ch.quiz.title) + '</span>' +
+        '<span class="item-sub">' + ch.quiz.questions.length + ' questions' + (qs ? ' · last score ' + qs.score + '/' + qs.total : '') + '</span></span>' +
         '<span class="chev">›</span></a>';
       html += '</div>';
     });
-    html += '</section>' + footer();
+    html += '</section>';
     return html;
   }
 
+  /* ---------- lesson ---------- */
   function renderNotes(notes) {
     return notes.map(function (b) {
       if (b.t === 'p') return '<p>' + esc(b.x) + '</p>';
-      if (b.t === 'h') return '<h3 class="note-h">' + esc(b.x) + '</h3>';
+      if (b.t === 'h') return '<h3>' + esc(b.x) + '</h3>';
       if (b.t === 'ul') return '<ul>' + b.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
-      if (b.t === 'formula') return '<div class="formula"><span class="lbl">Formula / Rule</span>' + esc(b.x).replace(/\n/g, '<br>') + '</div>';
-      if (b.t === 'example') return '<div class="example"><span class="lbl">' + esc(b.title || 'Example') + '</span>' + b.steps.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>';
-      if (b.t === 'tip') return '<div class="tip"><span class="lbl">Yaad rakhein</span>' + esc(b.x) + '</div>';
+      if (b.t === 'formula') return '<div class="formula"><span class="block-label">Formula</span>' + esc(b.x).replace(/\n/g, '<br>') + '</div>';
+      if (b.t === 'example') return '<div class="example"><span class="block-label">' + esc(b.title || 'Worked example') + '</span>' + b.steps.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>';
+      if (b.t === 'tip') return '<div class="tip"><span class="block-label">Key idea</span>' + esc(b.x) + '</div>';
       return '';
     }).join('');
   }
@@ -246,72 +266,73 @@
     } else if (l.video && l.video.type === 'mp4') {
       inner = '<video controls playsinline preload="metadata" src="' + esc(l.video.src) + '"></video>';
     } else {
-      inner = '<div class="video-slot"><span class="play">▶</span><b>Video lesson</b><span>Yahan video chalega. Is lesson ka video abhi upload nahi hua, isliye neeche ke notes padho.</span></div>';
+      inner = '<div class="video-empty"><span class="play-mark" aria-hidden="true"></span>' +
+        '<span class="video-label">Video lesson</span>' +
+        '<span class="video-note">A recorded lesson will appear here. Until then, the full notes are below.</span></div>';
     }
-    return '<div class="video-wrap"><div class="video-frame">' + inner + '</div></div>';
+    return '<div class="video"><div class="video-frame">' + inner + '</div></div>';
   }
 
   function viewLesson(cid, chid, lid) {
     var c = courseById(cid);
-    if (!c) return '<div class="empty">Lesson nahi mila.</div>';
-    var ch = chapterById(c, chid);
-    if (!ch) return '<div class="empty">Chapter nahi mila.</div>';
+    var ch = c ? chapterById(c, chid) : null;
+    if (!c || !ch) return '<section class="section section-first"><p class="empty">Lesson not found. <a class="link" href="#/courses">Back to courses</a>.</p></section>';
     var idx = -1;
     for (var i = 0; i < ch.lessons.length; i++) if (ch.lessons[i].id === lid) idx = i;
-    if (idx < 0) return '<div class="empty">Lesson nahi mila.</div>';
+    if (idx < 0) return '<section class="section section-first"><p class="empty">Lesson not found.</p></section>';
     var l = ch.lessons[idx];
     var key = lessonKey(cid, chid, lid);
     var prog = getProg();
     var isDone = !!prog.lessons[key];
 
-    var flat = flatLessons(c);
-    var pos = -1;
+    var flat = flatLessons(c), pos = -1;
     for (var j = 0; j < flat.length; j++) if (flat[j].key === key) pos = j;
     var prev = pos > 0 ? flat[pos - 1] : null;
     var next = pos >= 0 && pos < flat.length - 1 ? flat[pos + 1] : null;
 
-    var html = '<div class="lesson-head"><div class="crumb"><a href="#/course/' + c.id + '">' + esc(c.title) + '</a> › ' + esc(ch.title) + '</div>' +
+    var html = '<article class="lesson">' +
+      '<nav class="crumbs"><a href="#/courses">Courses</a><span>/</span><a href="#/course/' + c.id + '">' + esc(c.title) + '</a><span>/</span><span>' + esc(ch.title) + '</span></nav>' +
       '<h1>' + esc(l.title) + '</h1>' +
-      '<p class="small muted" style="margin:0">' + l.minutes + ' min padhne ka · ' + (pos + 1) + ' / ' + flat.length + ' lessons</p></div>';
-
-    html += videoBlock(l);
-    html += '<div class="notes">' + renderNotes(l.notes) + '</div>';
-
-    html += '<div class="complete-bar"><div class="txt"><b>' + (isDone ? 'Lesson complete hai' : 'Lesson ho gaya?') + '</b>' +
-      (isDone ? 'Aage badh sakte ho.' : 'Complete mark karo, progress save ho jayegi.') + '</div>' +
-      '<button class="btn ' + (isDone ? 'btn-line' : 'btn-primary') + ' btn-sm" data-act="complete" data-key="' + key + '">' + (isDone ? 'Undo' : 'Complete') + '</button></div>';
-
-    html += '<div class="lesson-nav">' +
-      (prev ? '<a class="btn btn-line" href="#/lesson/' + prev.cid + '/' + prev.chid + '/' + prev.lesson.id + '">‹ Pichla</a>' : '<span class="btn btn-line" style="opacity:.45">‹ Pichla</span>') +
-      (next ? '<a class="btn btn-primary" href="#/lesson/' + next.cid + '/' + next.chid + '/' + next.lesson.id + '">Agla ›</a>' : '<a class="btn btn-primary" href="#/quiz/' + c.id + '/' + ch.id + '">Chapter test ›</a>') +
-      '</div>' + footer();
+      '<p class="lesson-meta">' + l.minutes + ' min read · Lesson ' + (pos + 1) + ' of ' + flat.length + '</p>' +
+      videoBlock(l) +
+      '<div class="notes">' + renderNotes(l.notes) + '</div>' +
+      '<div class="complete-bar"><div><b>' + (isDone ? 'Lesson completed' : 'Finished this lesson?') + '</b>' +
+      '<span>' + (isDone ? 'Your progress is saved on this device.' : 'Mark it complete to save your progress.') + '</span></div>' +
+      '<button class="btn ' + (isDone ? 'btn-secondary' : 'btn-primary') + ' btn-sm" data-act="complete" data-key="' + key + '">' + (isDone ? 'Undo' : 'Mark complete') + '</button></div>' +
+      '<div class="pager">' +
+      (prev ? '<a class="btn btn-secondary" href="#/lesson/' + prev.cid + '/' + prev.chid + '/' + prev.lesson.id + '">Previous</a>' : '<span class="btn btn-secondary is-disabled">Previous</span>') +
+      (next ? '<a class="btn btn-primary" href="#/lesson/' + next.cid + '/' + next.chid + '/' + next.lesson.id + '">Next lesson</a>' : '<a class="btn btn-primary" href="#/quiz/' + c.id + '/' + ch.id + '">Chapter test</a>') +
+      '</div></article>';
     return html;
   }
 
+  /* ---------- quiz ---------- */
   function viewQuiz(cid, chid) {
     var c = courseById(cid);
-    if (!c) return '<div class="empty">Quiz nahi mila.</div>';
-    var ch = chapterById(c, chid);
-    if (!ch) return '<div class="empty">Chapter nahi mila.</div>';
+    var ch = c ? chapterById(c, chid) : null;
+    if (!c || !ch) return '<section class="section section-first"><p class="empty">Test not found. <a class="link" href="#/courses">Back to courses</a>.</p></section>';
     var prog = getProg();
     var saved = prog.quizzes[quizKey(cid, chid)];
     var qs = ch.quiz.questions;
+    var letters = ['A', 'B', 'C', 'D', 'E'];
 
-    var html = '<div class="lesson-head"><div class="crumb"><a href="#/course/' + c.id + '">' + esc(c.title) + '</a> › ' + esc(ch.title) + '</div>' +
+    var html = '<section class="section section-first test-head">' +
+      '<nav class="crumbs"><a href="#/course/' + c.id + '">' + esc(c.title) + '</a><span>/</span><span>' + esc(ch.title) + '</span></nav>' +
       '<h1>' + esc(ch.quiz.title) + '</h1>' +
-      '<p class="small muted" style="margin:0">' + qs.length + ' sawaal · koi time limit nahi' + (saved ? ' · last score ' + saved.score + '/' + saved.total : '') + '</p></div>';
+      '<p class="lesson-meta">' + qs.length + ' questions · no time limit' + (saved ? ' · last score ' + saved.score + '/' + saved.total : '') + '</p>' +
+      '</section><div id="quiz-body">';
 
-    html += '<div id="quiz-body">';
     qs.forEach(function (q, qi) {
-      html += '<div class="q-card" data-q="' + qi + '"><div class="q-num">Sawaal ' + (qi + 1) + ' / ' + qs.length + '</div>' +
+      html += '<div class="q-card" data-q="' + qi + '"><p class="q-num">Question ' + (qi + 1) + ' of ' + qs.length + '</p>' +
         '<p class="q-text">' + esc(q.q) + '</p>' +
         q.options.map(function (o, oi) {
-          return '<label class="opt" data-opt="' + oi + '"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(o) + '</span></label>';
+          return '<label class="opt" data-opt="' + oi + '"><input type="radio" name="q' + qi + '" value="' + oi + '">' +
+            '<span class="opt-letter">' + letters[oi] + '</span><span class="opt-text">' + esc(o) + '</span></label>';
         }).join('') + '</div>';
     });
-    html += '<div style="margin-top:16px"><button class="btn btn-primary btn-block" data-act="submit-quiz" data-cid="' + c.id + '" data-chid="' + ch.id + '">Jawab check karo</button></div>';
+    html += '<div class="submit-row"><button class="btn btn-primary btn-block" data-act="submit-quiz" data-cid="' + c.id + '" data-chid="' + ch.id + '">Check answers</button></div>';
     html += '</div><div id="quiz-result"></div>';
-    html += '<div style="margin-top:18px" id="quiz-back"><a class="btn btn-line btn-block" href="#/course/' + c.id + '">‹ Course par wapas</a></div>' + footer();
+    html += '<div class="pager pager-single" id="quiz-back"><a class="btn btn-secondary" href="#/course/' + c.id + '">Back to course</a></div>';
     return html;
   }
 
@@ -333,19 +354,18 @@
         opt.classList.remove('sel');
         if (oi === q.answer) opt.classList.add('right');
         else if (oi === picked) opt.classList.add('wrong');
-        var inp = opt.querySelector('input');
-        inp.disabled = true;
+        opt.querySelector('input').disabled = true;
       });
       var ex = document.createElement('div');
       ex.className = 'explain';
-      ex.innerHTML = '<b>Sahi jawab:</b> ' + esc(q.options[q.answer]) + '<br>' + esc(q.explain);
+      ex.innerHTML = '<b>Correct answer: ' + esc(q.options[q.answer]) + '</b>' + esc(q.explain);
       card.appendChild(ex);
     });
 
     if (unanswered > 0) {
-      var note = document.getElementById('quiz-result');
-      note.innerHTML = '<div class="banner"><span>!</span><span><b>' + unanswered + ' sawaal chhoot gaye</b>Saare sawaalon ka jawab do, phir check karo. Abhi ke liye kuch sawaal khali hain.</span></div>';
-      // reset visuals for grading again
+      document.getElementById('quiz-result').innerHTML =
+        '<div class="alert"><b>' + unanswered + (unanswered === 1 ? ' question is' : ' questions are') + ' unanswered</b>' +
+        '<span>Answer every question, then check again.</span></div>';
       qs.forEach(function (q, qi) {
         var card = cards[qi];
         card.querySelectorAll('.opt').forEach(function (opt) {
@@ -355,7 +375,7 @@
           if (inp.checked) opt.classList.add('sel');
         });
         var ex = card.querySelector('.explain');
-        if (ex) ex.remove();
+        if (ex) ex.parentNode.removeChild(ex);
       });
       return;
     }
@@ -365,80 +385,80 @@
     saveProg(prog);
 
     var pct = Math.round(score * 100 / qs.length);
-    var msg = pct >= 80 ? 'Bahut badhiya. Ye chapter aapke haath me hai.'
-      : pct >= 50 ? 'Theek hai. Jo galat hua, wo explanation padh kar dobara try karo.'
-        : 'Chapter ek baar phir padho, phir test do. Ghabraane ki baat nahi.';
-
+    var msg = pct >= 80 ? 'Strong result. This chapter is in good shape.'
+      : pct >= 50 ? 'A fair start. Read the explanations for the questions you missed, then try again.'
+        : 'Review the chapter once more, then take the test again.';
     var submit = body.querySelector('[data-act="submit-quiz"]');
-    if (submit) submit.remove();
+    if (submit) submit.parentNode.removeChild(submit);
     var back = document.getElementById('quiz-back');
-    if (back) back.remove();
+    if (back) back.parentNode.removeChild(back);
 
-    var res = document.getElementById('quiz-result');
-    res.innerHTML = '<div class="result-hero"><div class="score">' + score + '<span>/' + qs.length + '</span></div><p>' + esc(msg) + '</p></div>' +
-      '<div class="lesson-nav"><button class="btn btn-line" data-act="retry-quiz">Dobara try karo</button>' +
-      '<a class="btn btn-primary" href="#/course/' + cid + '">Course par wapas</a></div>';
+    document.getElementById('quiz-result').innerHTML =
+      '<div class="result-card"><p class="result-label">Your score</p>' +
+      '<p class="result-score">' + score + '<span>/' + qs.length + '</span></p>' +
+      '<p class="result-msg">' + esc(msg) + '</p>' +
+      '<div class="result-actions"><button class="btn btn-secondary" data-act="retry-quiz">Try again</button>' +
+      '<a class="btn btn-primary" href="#/course/' + cid + '">Back to course</a></div></div>';
   }
 
+  /* ---------- progress ---------- */
   function viewProgress() {
     var prog = getProg();
     var u = getUser();
     var st = overallStats(prog);
-    var html = '<section class="section" style="margin-top:18px"><div class="section-head"><h2>Progress</h2><span class="small muted">' + (u ? esc(u.name) : 'Demo user') + '</span></div>' +
-      '<div class="card card-pad">' + pctBar(st.pct, st.pct === 100) +
-      '<div class="meta-row"><span>' + st.done + ' / ' + st.total + ' lessons complete</span><span>' + st.pct + '%</span></div></div>';
 
-    html += '<div class="stack" style="margin-top:12px">';
-    UD.courses.forEach(function (c) {
+    var html = '<section class="section section-first">' +
+      '<h1 class="page-title">Progress</h1>' +
+      '<p class="page-sub">' + (u ? 'Signed in as ' + esc(u.name) + ' (demo).' : 'Demo account, saved on this device.') + '</p>' +
+      '<div class="panel"><div class="panel-head"><h2>Overall</h2><span class="panel-value">' + st.pct + '%</span></div>' +
+      bar(st.pct) + '<p class="panel-meta">' + st.done + ' of ' + st.total + ' lessons completed</p></div>';
+
+    html += '<div class="grid grid-one">' + UD.courses.map(function (c) {
       var s = courseStats(c, prog);
-      html += '<a class="tile" href="#/course/' + c.id + '"><div class="tile-top"><span class="tile-ic">' + courseIcon(c) + '</span>' +
-        '<div style="flex:1;min-width:0"><h3>' + esc(c.title) + '</h3><p>' + s.done + ' / ' + s.total + ' lessons</p></div>' +
-        '<span class="small muted">' + s.pct + '%</span></div>' +
-        '<div style="margin-top:10px">' + pctBar(s.pct, s.pct === 100) + '</div></a>';
-    });
-    html += '</div>';
+      return '<a class="course-row" href="#/course/' + c.id + '"><div class="course-row-top">' +
+        '<span class="course-row-title">' + esc(c.title) + '</span>' +
+        '<span class="course-row-pct">' + s.pct + '%</span></div>' +
+        bar(s.pct) + '<p class="panel-meta">' + s.done + ' of ' + s.total + ' lessons</p></a>';
+    }).join('') + '</div>';
 
     var qkeys = Object.keys(prog.quizzes);
-    html += '<section class="section"><div class="section-head"><h2>Test scores</h2></div>';
+    html += '<section class="section"><h2 class="section-title">Test scores</h2>';
     if (!qkeys.length) {
-      html += '<div class="card card-pad small muted">Abhi koi test nahi diya. Kisi chapter me jaakar test do.</div>';
+      html += '<p class="empty">No tests taken yet. Open any chapter to try one.</p>';
     } else {
-      html += '<div class="card card-pad">' + qkeys.map(function (k) {
+      html += '<div class="panel score-list">' + qkeys.map(function (k) {
         var parts = k.split(':');
         var c = courseById(parts[0]);
         var ch = c ? chapterById(c, parts[1]) : null;
         var q = prog.quizzes[k];
-        return '<div class="meta-row" style="margin:0;padding:7px 0;border-bottom:1px solid #eef0f7">' +
-          '<span>' + esc(c ? c.title.split(':')[0] + ' · ' + (ch ? ch.title : '') : k) + '</span>' +
-          '<b style="color:#14162b">' + q.score + '/' + q.total + '</b></div>';
+        return '<div class="score-row"><span>' + esc(ch ? ch.title : k) + '</span><b>' + q.score + '/' + q.total + '</b></div>';
       }).join('') + '</div>';
     }
     html += '</section>';
 
-    html += '<section class="section"><div class="card card-pad small">' +
-      '<p style="margin:0 0 10px" class="muted">Progress isi phone me save hai. Browser data saaf karne par chali jayegi. Real account aur cloud sync agle version me aayega.</p>' +
-      '<button class="btn btn-line btn-sm" data-act="reset">Progress reset karo</button></div></section>';
-    html += footer();
+    html += '<section class="section"><div class="panel"><p class="panel-meta">Progress is stored in this browser. Clearing your browser data will remove it.</p>' +
+      '<button class="btn btn-secondary btn-sm" data-act="reset">Reset progress</button></div></section>';
     return html;
   }
 
+  /* ---------- sign in ---------- */
   function viewLogin() {
     var u = getUser();
-    var html = '<section class="section" style="margin-top:18px">';
+    var html = '<section class="section section-first auth">';
     if (u) {
-      html += '<div class="card card-pad"><div class="tile-top"><span class="tile-ic">☺</span>' +
-        '<div><h3>' + esc(u.name) + '</h3><p>Demo account · is phone par</p></div></div>' +
-        '<div style="margin-top:14px"><a class="btn btn-ghost btn-block btn-sm" href="#/progress">Meri progress</a></div>' +
-        '<div style="margin-top:10px"><button class="btn btn-line btn-block btn-sm" data-act="logout">Logout</button></div></div>' +
-        '<div class="banner"><span>ⓘ</span><span><b>Ye demo login hai</b>Naam ke alawa kuch nahi maanga jata. Asli account, password aur cloud sync agle version me.</span></div>';
+      html += '<div class="panel"><h1 class="page-title">Account</h1>' +
+        '<p class="page-sub">Signed in as ' + esc(u.name) + '</p>' +
+        '<div class="auth-actions"><a class="btn btn-primary btn-block" href="#/progress">View my progress</a>' +
+        '<button class="btn btn-secondary btn-block" data-act="logout">Sign out</button></div></div>' +
+        '<p class="auth-note">This preview uses a local demo sign-in. Your name and progress are stored on this device only.</p>';
     } else {
-      html += '<div class="card card-pad"><h2 style="margin:0 0 4px;font-size:19px">Naam likho</h2>' +
-        '<p class="small muted" style="margin:0 0 14px">Bas itna hi. Email ya phone ki zarurat nahi.</p>' +
-        '<div class="field"><label for="nm">Aapka naam</label><input id="nm" type="text" placeholder="Jaise: Dheeraj" autocomplete="name" maxlength="30"></div>' +
-        '<button class="btn btn-primary btn-block" data-act="login">Demo login</button></div>' +
-        '<div class="banner"><span>ⓘ</span><span><b>Demo mode</b>Ye login sirf naam yaad rakhta hai. Progress aapke phone me hi rehti hai. Asli login agle version me aayega.</span></div>';
+      html += '<div class="panel"><h1 class="page-title">Sign in</h1>' +
+        '<p class="page-sub">Enter your name to keep your progress on this device.</p>' +
+        '<div class="field"><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name" autocomplete="name" maxlength="30"></div>' +
+        '<button class="btn btn-primary btn-block" data-act="login">Continue</button></div>' +
+        '<p class="auth-note">This preview uses a local demo sign-in. No password, no email. Your name and progress are stored on this device only.</p>';
     }
-    html += '</section>' + footer();
+    html += '</section>';
     return html;
   }
 
@@ -455,7 +475,7 @@
       case 'login': html = viewLogin(); break;
       default: html = viewHome();
     }
-    app.innerHTML = appbar() + '<main class="wrap">' + html + '</main>' + bottomnav();
+    app.innerHTML = header() + '<main class="container main">' + html + '</main>' + footer() + tabbar();
     window.scrollTo(0, 0);
   }
 
@@ -482,30 +502,19 @@
       render();
       return;
     }
-    if (act === 'submit-quiz') {
-      gradeQuiz(el.getAttribute('data-cid'), el.getAttribute('data-chid'));
-      return;
-    }
-    if (act === 'retry-quiz') {
-      var rr = route();
-      render();
-      return;
-    }
+    if (act === 'submit-quiz') { gradeQuiz(el.getAttribute('data-cid'), el.getAttribute('data-chid')); return; }
+    if (act === 'retry-quiz') { render(); return; }
     if (act === 'login') {
       var inp = document.getElementById('nm');
       var name = inp ? inp.value.trim() : '';
-      if (!name) { if (inp) { inp.focus(); inp.style.borderColor = '#fca5a5'; } return; }
+      if (!name) { if (inp) { inp.focus(); inp.classList.add('invalid'); } return; }
       setUser({ name: name.slice(0, 30), demo: true, since: Date.now() });
       location.hash = '#/';
       return;
     }
-    if (act === 'logout') {
-      localStorage.removeItem(LS_USER);
-      render();
-      return;
-    }
+    if (act === 'logout') { localStorage.removeItem(LS_USER); render(); return; }
     if (act === 'reset') {
-      if (window.confirm('Poori progress delete ho jayegi. Pakka?')) {
+      if (window.confirm('This will clear all saved progress on this device. Continue?')) {
         localStorage.removeItem(LS_PROG);
         render();
       }
@@ -513,19 +522,13 @@
     }
   });
 
-  // remember last opened lesson for the home CTA
   app.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#/lesson/"]');
     if (!a) return;
     var parts = a.getAttribute('href').replace('#/lesson/', '').split('/');
-    if (parts.length === 3) {
-      var p = getProg();
-      p.last = parts.join('/');
-      saveProg(p);
-    }
+    if (parts.length === 3) { var p = getProg(); p.last = parts.join('/'); saveProg(p); }
   });
 
-  // selection highlight on quiz options
   app.addEventListener('change', function (e) {
     if (e.target && e.target.type === 'radio') {
       var card = e.target.closest('.q-card');

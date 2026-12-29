@@ -3,199 +3,199 @@ UD.courses.push({
   klass: 'class9',
   klassLabel: 'Class 9',
   subject: 'Science',
-  title: 'Class 9 Science: Basics',
-  subtitle: 'Matter, Atoms and Molecules, aur Motion',
-  blurb: 'Physics aur Chemistry ki neev. Chhote lessons, roz ka example, aur chapter test.',
-  icon: '⚗',
-  language: 'Hindi + English',
-  syllabus: 'NCERT Class 9 syllabus ke hisaab se',
+  title: 'Class 9 Science',
+  subtitle: 'Matter, atoms and molecules, and motion',
+  blurb: 'The foundations of physics and chemistry, explained with everyday examples and a short test after each chapter.',
+  icon: 'atom',
+  language: 'English',
+  syllabus: 'NCERT Class 9',
   chapters: [
     {
       id: 'ch1',
       title: 'Matter in Our Surroundings',
-      summary: 'Matter ki states, particles ki properties aur state change.',
+      summary: 'States of matter, the behaviour of particles and changes of state.',
       lessons: [
         {
           id: 'l1',
-          title: 'Matter ki states aur particles',
+          title: 'States of matter and particles',
           minutes: 7,
           video: null,
           notes: [
-            { t: 'p', x: 'Jo cheez jagah leti hai aur mass rakhti hai, wo matter hai. Hawa bhi matter hai, paani bhi, aur kitaab bhi. Matter teen states me milta hai: solid, liquid aur gas.' },
-            { t: 'h', x: 'Matter ke particles ki baat' },
+            { t: 'p', x: 'Anything that has mass and takes up space is matter. Air, water and this book are all matter. Matter exists in three common states: solid, liquid and gas.' },
+            { t: 'h', x: 'How the particles behave' },
             { t: 'ul', items: [
-              'Matter chhote particles se bana hai, aur un particles ke beech khaali jagah hoti hai.',
-              'Particles lagatar chalte rehte hain (motion me rehte hain).',
-              'Particles ek doosre ko attract karte hain. Gas me ye attraction sabse kam hota hai.',
-              'Garam karne par particles tez chalte hain aur door chale jaate hain.'
+              'Matter is made of very small particles, and there is empty space between them.',
+              'The particles are always moving.',
+              'The particles attract each other. This attraction is weakest in gases.',
+              'Heating makes particles move faster and spread further apart.'
             ] },
-            { t: 'formula', x: 'Solid: fixed shape + fixed volume. Liquid: fixed volume, shape bartan jaisi. Gas: na shape, na volume.' },
-            { t: 'example', title: 'Example', steps: [
-              'Ek glass paani me ek boond syahi daali.',
-              'Kuch der me poora paani neela ho jata hai.',
-              'Iska matlab paani ke particles chal rahe hain aur syahi ke particles unke beech pahunch rahe hain. Isi ko diffusion kehte hain.'
+            { t: 'formula', x: 'Solid: fixed shape and fixed volume.\nLiquid: fixed volume, takes the shape of its container.\nGas: neither fixed shape nor fixed volume.' },
+            { t: 'example', title: 'Worked example', steps: [
+              'Put one drop of ink into a glass of water.',
+              'After some time the whole glass looks evenly coloured.',
+              'The particles of water and ink are moving and spreading into the space between each other. This spreading is called diffusion.'
             ] },
-            { t: 'tip', x: 'Gas ko sabse aasan se dabaya ja sakta hai, kyunki uske particles ke beech sabse zyada khaali jagah hoti hai. Isliye LPG cylinder me gas bhar kar rakhi jati hai.' }
+            { t: 'tip', x: 'A gas can be compressed far more easily than a solid because the empty space between its particles is much larger. That is why LPG can be stored in a cylinder.' }
           ]
         },
         {
           id: 'l2',
-          title: 'State change: melting, boiling, sublimation',
+          title: 'Changes of state',
           minutes: 8,
           video: null,
           notes: [
-            { t: 'p', x: 'Ek state se doosri state me jaana state change kehlata hai. Ye temperature aur pressure badalne se hota hai.' },
-            { t: 'h', x: 'State change ke naam' },
+            { t: 'p', x: 'A change from one state to another is called a change of state. It happens when temperature or pressure changes.' },
+            { t: 'h', x: 'The names of the changes' },
             { t: 'ul', items: [
-              'Solid se liquid: melting (fusion). Water ke liye 0 °C.',
-              'Liquid se gas: boiling (vaporisation). Water ke liye 100 °C.',
-              'Gas se liquid: condensation.',
-              'Liquid se solid: freezing.',
-              'Solid se seedha gas: sublimation. Jaise camphor, naphthalene.',
-              'Gas se seedha solid: deposition.'
+              'Solid to liquid: melting. For water this happens at 0 °C.',
+              'Liquid to gas: boiling or vaporisation. For water this happens at 100 °C.',
+              'Gas to liquid: condensation.',
+              'Liquid to solid: freezing.',
+              'Solid directly to gas: sublimation, as with camphor and naphthalene.',
+              'Gas directly to solid: deposition.'
             ] },
-            { t: 'formula', x: 'Latent heat of fusion: 1 kg solid ko liquid banane ke liye chahiye heat.\nLatent heat of vaporisation: 1 kg liquid ko gas banane ke liye chahiye heat.' },
-            { t: 'p', x: 'Jab paani ubalta hai to temperature 100 °C par ruk jata hai. Us waqt di gayi heat state badalne me lagti hai, isliye temperature nahi badhta.' },
-            { t: 'example', title: 'Example: paseene se thand kyun lagti hai', steps: [
-              'Paseena skin par aata hai aur usme se evaporation hota hai.',
-              'Evaporation ke liye heat skin se li jati hai.',
-              'Skin ki heat kam ho jati hai, isliye thandak mehsoos hoti hai.'
+            { t: 'formula', x: 'Latent heat of fusion: the heat needed to change 1 kg of a solid into liquid at its melting point.\nLatent heat of vaporisation: the heat needed to change 1 kg of a liquid into gas at its boiling point.' },
+            { t: 'p', x: 'While water is boiling, its temperature stays at 100 °C. The heat being supplied is used to change the state, not to raise the temperature.' },
+            { t: 'example', title: 'Worked example: why sweating cools you down', steps: [
+              'Sweat reaches the skin and evaporates.',
+              'Evaporation needs heat, which it takes from the skin.',
+              'The skin loses heat, so you feel cooler.'
             ] },
-            { t: 'tip', x: 'Evaporation surface par hota hai aur kisi bhi temperature par hota hai. Boiling poore liquid me hoti hai aur sirf boiling point par hoti hai. Ye difference exam me bahut poocha jata hai.' }
+            { t: 'tip', x: 'Evaporation happens at the surface and at any temperature. Boiling happens throughout the liquid and only at the boiling point. Examiners test this difference often.' }
           ]
         }
       ],
       quiz: {
         title: 'Chapter 1 test: Matter',
         questions: [
-          { q: 'Sabse zyada compressible state kaun si hai?', options: ['Solid', 'Liquid', 'Gas', 'Teeno barabar'], answer: 2, explain: 'Gas ke particles ke beech sabse zyada khaali jagah hoti hai, isliye gas sabse aasani se dabta hai.' },
-          { q: 'Camphor ka chhota tukda dheere-dheere gayab ho jata hai. Ye kaun sa process hai?', options: ['Melting', 'Sublimation', 'Condensation', 'Boiling'], answer: 1, explain: 'Solid se seedha gas banna sublimation kehlata hai.' },
-          { q: 'Paani 100 °C par ubalte waqt temperature nahi badhta kyunki:', options: ['heat nahi milti', 'heat state badalne me lagti hai', 'paani thanda hai', 'bartan garam nahi hota'], answer: 1, explain: 'Latent heat state change me kharch hoti hai, isliye temperature constant rehta hai.' },
-          { q: 'Evaporation ke baare me kaun si baat sahi hai?', options: ['Sirf boiling point par hota hai', 'Poore liquid me hota hai', 'Surface par kisi bhi temperature par hota hai', 'Sirf solid me hota hai'], answer: 2, explain: 'Evaporation surface par, kisi bhi temperature par hota hai. Boiling poore liquid me, boiling point par hoti hai.' }
+          { q: 'Which state of matter is the most compressible?', options: ['Solid', 'Liquid', 'Gas', 'All are equal'], answer: 2, explain: 'The empty space between gas particles is the largest, so a gas compresses most easily.' },
+          { q: 'A piece of camphor slowly disappears. Which process is this?', options: ['Melting', 'Sublimation', 'Condensation', 'Boiling'], answer: 1, explain: 'Going directly from solid to gas is sublimation.' },
+          { q: 'Why does the temperature stay constant while water boils?', options: ['No heat is supplied', 'The heat is used to change state', 'The water is already cold', 'The container is not heated'], answer: 1, explain: 'Latent heat is used up in the change of state, so the temperature does not rise.' },
+          { q: 'Which statement about evaporation is correct?', options: ['It happens only at the boiling point', 'It happens throughout the liquid', 'It happens at the surface at any temperature', 'It happens only in solids'], answer: 2, explain: 'Evaporation takes place at the surface at any temperature, while boiling happens throughout the liquid at the boiling point.' }
         ]
       }
     },
     {
       id: 'ch2',
       title: 'Atoms and Molecules',
-      summary: 'Atom, molecule, mole concept aur chemical formula.',
+      summary: 'Atoms, molecules, the mole concept and chemical formulae.',
       lessons: [
         {
           id: 'l1',
-          title: 'Atom, molecule aur mole',
+          title: 'Atoms, molecules and the mole',
           minutes: 7,
           video: null,
           notes: [
-            { t: 'p', x: 'Atom kisi element ka sabse chhota hissa hai jo chemical reaction me banta nahi tootta. Do ya zyada atoms jud kar molecule banate hain.' },
-            { t: 'h', x: 'Zaroori baatein' },
+            { t: 'p', x: 'An atom is the smallest particle of an element that takes part in a chemical reaction. Two or more atoms joined together form a molecule.' },
+            { t: 'h', x: 'The essentials' },
             { t: 'ul', items: [
-              'Atomic mass unit (u): ek carbon-12 atom ke mass ka 1/12.',
-              'Molecule: do ya zyada atoms ka group. Jaise H₂O me 2 hydrogen aur 1 oxygen.',
-              'Mole: 6.022 × 10²³ particles ka group. Isi ko Avogadro number kehte hain.',
-              'Ek mole ka mass, gram me, uske molecular mass ke barabar hota hai.'
+              'Atomic mass unit (u): one twelfth of the mass of a carbon-12 atom.',
+              'Molecule: a group of atoms. Water, H₂O, has two hydrogen atoms and one oxygen atom.',
+              'Mole: a collection of 6.022 × 10²³ particles. This number is the Avogadro constant.',
+              'The mass of one mole of a substance, in grams, equals its molecular mass.'
             ] },
-            { t: 'formula', x: 'Mole = diya hua mass ÷ molar mass\n1 mole = 6.022 × 10²³ particles' },
-            { t: 'example', title: 'Example', steps: [
-              'Sawaal: 36 g paani me kitne mole hain?',
-              'Water ka molar mass = 18 g/mol.',
-              'Mole = 36 ÷ 18 = 2 mole.'
+            { t: 'formula', x: 'Number of moles = given mass ÷ molar mass\n1 mole = 6.022 × 10²³ particles' },
+            { t: 'example', title: 'Worked example', steps: [
+              'Question: how many moles are there in 36 g of water?',
+              'The molar mass of water is 18 g/mol.',
+              'Number of moles = 36 ÷ 18 = 2 moles.'
             ] },
-            { t: 'tip', x: 'Mole ko weight se confuse mat karo. Mole particles ginta hai, gram weight naapta hai. 18 g paani aur 18 g air me mole alag honge, kyunki molar mass alag hai.' }
+            { t: 'tip', x: 'A mole counts particles; a gram measures mass. 18 g of water and 18 g of air contain different numbers of moles because their molar masses differ.' }
           ]
         },
         {
           id: 'l2',
-          title: 'Chemical formula aur molecular mass',
+          title: 'Chemical formulae and molecular mass',
           minutes: 7,
           video: null,
           notes: [
-            { t: 'p', x: 'Chemical formula batata hai ki ek molecule me kaun se atom kitni sankhya me hain. Formula likhne ke liye valency ka rule use hota hai.' },
-            { t: 'h', x: 'Valency ka criss-cross rule' },
+            { t: 'p', x: 'A chemical formula shows which atoms a molecule contains and how many of each. Formulae are written using valency.' },
+            { t: 'h', x: 'The criss-cross rule' },
             { t: 'ul', items: [
-              'Har element ki valency yaad rakho: H = 1, O = 2, Na = 1, Cl = 1, Ca = 2, Al = 3.',
-              'Doosre element ki valency ko pehle ke subscript par likho, aur pehle ki valency doosre ke subscript par.',
-              'Subscript 1 kabhi nahi likhte.'
+              'Learn the common valencies: H = 1, O = 2, Na = 1, Cl = 1, Ca = 2, Al = 3.',
+              'Write the valency of the second element as the subscript of the first, and the valency of the first as the subscript of the second.',
+              'A subscript of 1 is never written.'
             ] },
-            { t: 'formula', x: 'Molecular mass = saare atoms ke atomic masses ka jod.\nH₂O = 2(1) + 16 = 18 u. CO₂ = 12 + 2(16) = 44 u.' },
-            { t: 'example', title: 'Example: Al₂O₃ kaise bana', steps: [
-              'Al ki valency 3, O ki valency 2.',
-              'Criss-cross: Al ko 2, O ko 3.',
-              'Formula: Al₂O₃.'
+            { t: 'formula', x: 'Molecular mass is the sum of the atomic masses of all atoms in the molecule.\nH₂O = 2(1) + 16 = 18 u.  CO₂ = 12 + 2(16) = 44 u.' },
+            { t: 'example', title: 'Worked example: writing Al₂O₃', steps: [
+              'Aluminium has valency 3 and oxygen has valency 2.',
+              'Criss-cross: aluminium takes 2 and oxygen takes 3.',
+              'The formula is Al₂O₃.'
             ] },
-            { t: 'tip', x: 'Formula check karne ka aasan tarika: dono taraf ki total valency barabar honi chahiye. Al₂O₃ me 2×3 = 6 aur 3×2 = 6, barabar hai.' }
+            { t: 'tip', x: 'To check a formula, multiply each element by its valency: in Al₂O₃ that gives 2 × 3 = 6 and 3 × 2 = 6. The two totals must match.' }
           ]
         }
       ],
       quiz: {
         title: 'Chapter 2 test: Atoms and Molecules',
         questions: [
-          { q: 'Avogadro number ki value kya hai?', options: ['6.022 × 10²³', '3.14 × 10²³', '9.8 × 10²³', '1.6 × 10¹⁹'], answer: 0, explain: 'Ek mole me 6.022 × 10²³ particles hote hain.' },
-          { q: 'Paani (H₂O) ka molar mass kitna hai?', options: ['16 g/mol', '18 g/mol', '20 g/mol', '2 g/mol'], answer: 1, explain: '2(1) + 16 = 18 g/mol.' },
-          { q: '36 g paani me kitne mole honge?', options: ['1', '2', '3', '18'], answer: 1, explain: '36 ÷ 18 = 2 mole.' },
-          { q: 'CO₂ ka molecular mass kitna hai?', options: ['28 u', '32 u', '44 u', '48 u'], answer: 2, explain: '12 + 2(16) = 44 u.' }
+          { q: 'What is the value of the Avogadro constant?', options: ['6.022 × 10²³', '3.14 × 10²³', '9.8 × 10²³', '1.6 × 10¹⁹'], answer: 0, explain: 'One mole contains 6.022 × 10²³ particles.' },
+          { q: 'What is the molar mass of water, H₂O?', options: ['16 g/mol', '18 g/mol', '20 g/mol', '2 g/mol'], answer: 1, explain: '2(1) + 16 = 18 g/mol.' },
+          { q: 'How many moles are there in 36 g of water?', options: ['1', '2', '3', '18'], answer: 1, explain: '36 ÷ 18 = 2 moles.' },
+          { q: 'What is the molecular mass of CO₂?', options: ['28 u', '32 u', '44 u', '48 u'], answer: 2, explain: '12 + 2(16) = 44 u.' }
         ]
       }
     },
     {
       id: 'ch3',
       title: 'Motion',
-      summary: 'Distance, displacement, speed, velocity, acceleration aur equations of motion.',
+      summary: 'Distance, displacement, speed, velocity, acceleration and the equations of motion.',
       lessons: [
         {
           id: 'l1',
-          title: 'Distance, displacement, speed aur velocity',
+          title: 'Distance, displacement, speed and velocity',
           minutes: 7,
           video: null,
           notes: [
-            { t: 'p', x: 'Motion ka matlab hai waqt ke saath position badalna. Iske liye ek reference point chahiye, warna motion ka koi matlab nahi.' },
-            { t: 'h', x: 'Distance aur displacement' },
+            { t: 'p', x: 'An object is in motion when its position changes with time. Describing motion needs a reference point; without one, motion has no meaning.' },
+            { t: 'h', x: 'Distance and displacement' },
             { t: 'ul', items: [
-              'Distance: chala gaya poora raasta. Iski sirf value hoti hai, direction nahi.',
-              'Displacement: shuru se aakhri jagah tak seedhi doori, direction ke saath.',
-              'Ghoom kar wapas aa gaye to displacement 0, par distance bahut ho sakta hai.'
+              'Distance is the total path covered. It has size but no direction.',
+              'Displacement is the straight-line distance from the start to the finish, together with the direction.',
+              'If you return to where you started, your displacement is zero even though your distance is not.'
             ] },
-            { t: 'h', x: 'Speed aur velocity' },
+            { t: 'h', x: 'Speed and velocity' },
             { t: 'ul', items: [
-              'Speed = distance ÷ time. Ye scalar hai.',
-              'Velocity = displacement ÷ time. Ye vector hai, direction ke saath.',
+              'Speed = distance ÷ time. It is a scalar quantity.',
+              'Velocity = displacement ÷ time. It is a vector, so it includes direction.',
               'Average speed = total distance ÷ total time.'
             ] },
-            { t: 'formula', x: 'Speed = distance / time  (m/s)\n1 km/h = 5/18 m/s' },
-            { t: 'example', title: 'Example', steps: [
-              'Ek car 2 ghante me 120 km chali.',
+            { t: 'formula', x: 'Speed = distance / time, measured in m/s\n1 km/h = 5/18 m/s' },
+            { t: 'example', title: 'Worked example', steps: [
+              'A car covers 120 km in 2 hours.',
               'Average speed = 120 ÷ 2 = 60 km/h.',
-              'm/s me badalne ke liye: 60 × 5/18 = 16.67 m/s.'
+              'In m/s: 60 × 5/18 = 16.67 m/s.'
             ] },
-            { t: 'tip', x: 'Unit dekh kar pehle hi badal lo. Sawaal me time minutes me ho aur answer m/s me maanga ho, to pehle minutes ko seconds me badlo, warna answer galat aayega.' }
+            { t: 'tip', x: 'Convert units before you calculate. If time is given in minutes and the answer is expected in m/s, change minutes to seconds first.' }
           ]
         },
         {
           id: 'l2',
-          title: 'Acceleration aur equations of motion',
+          title: 'Acceleration and the equations of motion',
           minutes: 9,
           video: null,
           notes: [
-            { t: 'p', x: 'Velocity badalne ki rate ko acceleration kehte hain. Velocity badhe to positive acceleration, ghate to negative (retardation).' },
+            { t: 'p', x: 'Acceleration is the rate at which velocity changes. Velocity increasing gives positive acceleration; velocity decreasing gives negative acceleration, also called retardation.' },
             { t: 'formula', x: 'a = (v - u) / t\nv = u + at\ns = ut + ½at²\nv² = u² + 2as' },
-            { t: 'p', x: 'Yahan u shuruaati velocity, v aakhri velocity, a acceleration, t time aur s distance hai. Ye teen equations sirf uniform acceleration ke liye sahi hain.' },
-            { t: 'example', title: 'Example', steps: [
-              'Sawaal: car 0 se 20 m/s tak 4 second me pahunchi. Acceleration aur distance?',
+            { t: 'p', x: 'Here u is the initial velocity, v the final velocity, a the acceleration, t the time and s the displacement. These three equations apply only when the acceleration is constant.' },
+            { t: 'example', title: 'Worked example', steps: [
+              'A car goes from 0 to 20 m/s in 4 seconds. Find its acceleration and the distance covered.',
               'a = (20 - 0) / 4 = 5 m/s².',
               's = ut + ½at² = 0 + ½(5)(16) = 40 m.'
             ] },
             { t: 'h', x: 'Uniform circular motion' },
-            { t: 'p', x: 'Jab koi cheez circle me barabar speed se chalti hai, to speed constant hoti hai par direction badalti rehti hai. Direction badalna bhi velocity badalna hai, isliye circular motion me acceleration hota hai.' },
-            { t: 'tip', x: 'Sawaal me dekho kya diya hai aur kya poocha hai. Diya: u, a, t aur poocha: s, to s = ut + ½at² use karo. Isse galat equation chunne ki galti nahi hoti.' }
+            { t: 'p', x: 'An object moving in a circle at constant speed still changes direction. Because direction is part of velocity, the velocity changes and the motion is therefore accelerated.' },
+            { t: 'tip', x: 'List what is given and what is asked before choosing an equation. Given u, a and t, and asked for s, use s = ut + ½at². This removes most mistakes.' }
           ]
         }
       ],
       quiz: {
         title: 'Chapter 3 test: Motion',
         questions: [
-          { q: 'Ghoom kar wapas shuru ki jagah aa gaye. Displacement kitna hai?', options: ['Distance ke barabar', 'Zero', 'Double', 'Negative'], answer: 1, explain: 'Shuru aur aakhir ki jagah ek hai, isliye displacement zero hai.' },
-          { q: 'Acceleration ka SI unit kya hai?', options: ['m/s', 'm/s²', 'km/h', 'm²'], answer: 1, explain: 'Velocity (m/s) ko time (s) se divide karte hain, isliye m/s².' },
-          { q: 'Car 20 m/s ki speed se 5 second chali. Distance?', options: ['4 m', '25 m', '100 m', '200 m'], answer: 2, explain: 'Distance = speed × time = 20 × 5 = 100 m.' },
-          { q: 'Velocity constant ho to acceleration kya hoga?', options: ['Zero', 'Positive', 'Negative', 'Badalta rahega'], answer: 0, explain: 'Velocity nahi badal rahi, isliye acceleration zero hai.' }
+          { q: 'You walk out and return to your starting point. What is your displacement?', options: ['Equal to the distance', 'Zero', 'Double the distance', 'Negative'], answer: 1, explain: 'The start and end positions are the same, so displacement is zero.' },
+          { q: 'What is the SI unit of acceleration?', options: ['m/s', 'm/s²', 'km/h', 'm²'], answer: 1, explain: 'Velocity in m/s is divided by time in s, which gives m/s².' },
+          { q: 'A car travels at 20 m/s for 5 seconds. How far does it go?', options: ['4 m', '25 m', '100 m', '200 m'], answer: 2, explain: 'Distance = speed × time = 20 × 5 = 100 m.' },
+          { q: 'If velocity is constant, what is the acceleration?', options: ['Zero', 'Positive', 'Negative', 'Always changing'], answer: 0, explain: 'Velocity is not changing, so acceleration is zero.' }
         ]
       }
     }
